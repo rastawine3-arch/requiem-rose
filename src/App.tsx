@@ -20,8 +20,9 @@ import { DiaryPage, MapPage, NewsPage, SchedulePage, WalletPage } from './ui/pag
 import { WidgetView } from './ui/widget'
 
 function isWidget(): boolean {
+  const base = import.meta.env.BASE_URL.replace(/\/+$/, '')
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
-  return path === '/widget'
+  return path === `${base}/widget`
 }
 
 export function App() {

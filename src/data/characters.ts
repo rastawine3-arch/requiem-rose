@@ -53,6 +53,10 @@ export const band = {
   nameJa: 'レクイエム・ローズ',
 }
 
+function asset(file: string): string {
+  return `${import.meta.env.BASE_URL}${file}`
+}
+
 type Row = Omit<DialogueLine, 'id'>
 
 function pack(owner: string, rows: Row[]): DialogueLine[] {
@@ -274,8 +278,8 @@ export const characters: CharacterDef[] = [
     accentSoft: '#ffc1cb',
     personality: '静かで、詩のような距離の置き方をする。けれど夜更かしは見逃さない。',
     motto: '薔薇は夜にこそ',
-    portrait: '/portraits/leila.png',
-    closeup: '/portraits/leila-close.png',
+    portrait: asset('portraits/leila.png'),
+    closeup: asset('portraits/leila-close.png'),
     voice: { pitch: 0.72, rate: 0.86, gender: 'female', label: '低く、神秘的' },
     voiceSample: 'これは、私の声。低くても、届くでしょう。',
     lines: leila,
@@ -289,8 +293,8 @@ export const characters: CharacterDef[] = [
     accentSoft: '#c5d8ff',
     personality: '素っ気ない。音のことになると、急に世話を焼く。',
     motto: '音を外すなよ',
-    portrait: '/portraits/shion.png',
-    closeup: '/portraits/shion-close.png',
+    portrait: asset('portraits/shion.png'),
+    closeup: asset('portraits/shion-close.png'),
     voice: { pitch: 0.88, rate: 0.8, gender: 'male', label: '低め、少しゆっくり' },
     voiceSample: 'テストだ。聞こえてるか、お前。',
     lines: shion,
@@ -304,8 +308,8 @@ export const characters: CharacterDef[] = [
     accentSoft: '#ffe7a8',
     personality: '礼儀正しく、少し劇的。褒め言葉が本気なのが困りもの。',
     motto: '君に捧ぐ夜を',
-    portrait: '/portraits/luciel.png',
-    closeup: '/portraits/luciel-close.png',
+    portrait: asset('portraits/luciel.png'),
+    closeup: asset('portraits/luciel-close.png'),
     voice: { pitch: 1.12, rate: 0.9, gender: 'male', label: 'やや高め、優雅' },
     voiceSample: '私の声が届いているかな、君。',
     lines: luciel,
@@ -319,8 +323,8 @@ export const characters: CharacterDef[] = [
     accentSoft: '#f0d9ff',
     personality: '明るくて、距離が近い。低い音と高い声が同居している。',
     motto: '一緒に跳ねよう',
-    portrait: '/portraits/myrrha.png',
-    closeup: '/portraits/myrrha-close.png',
+    portrait: asset('portraits/myrrha.png'),
+    closeup: asset('portraits/myrrha-close.png'),
     voice: { pitch: 1.42, rate: 1.16, gender: 'female', label: '高く、速い' },
     voiceSample: 'やあやあ、ミルラの声だよ。聞こえる？',
     lines: myrrha,
@@ -334,8 +338,8 @@ export const characters: CharacterDef[] = [
     accentSoft: '#f4f6fb',
     personality: '見た目は棘だらけ。中身は、飯と睡眠を監督する兄貴。',
     motto: '夜更かしはほどほどに',
-    portrait: '/portraits/jin.png',
-    closeup: '/portraits/jin-close.png',
+    portrait: asset('portraits/jin.png'),
+    closeup: asset('portraits/jin-close.png'),
     voice: { pitch: 0.64, rate: 0.96, gender: 'male', label: '低く、安定' },
     voiceSample: 'おう。俺の声だ。ちゃんと届いてるか。',
     lines: jin,

@@ -162,8 +162,8 @@ export function SettingsSheet({ onClose, onPick }: { onClose: () => void, onPick
         </div>
         <h3>部屋</h3>
         <button className="btn" onClick={onPick}>推しを変更</button>
-        <a className="text-link" href="/widget">ウィジェット画面を開く</a>
-        <p className="hint">横長の ROOM LOG は /widget です。待ち受けウィジェット用のアプリから、このページを指定して使えます。本物のiOS/Androidウィジェットそのものは、PWAからは作れません。</p>
+        <a className="text-link" href={`${import.meta.env.BASE_URL}widget`}>ウィジェット画面を開く</a>
+        <p className="hint">横長の ROOM LOG は {import.meta.env.BASE_URL}widget です。待ち受けウィジェット用のアプリから、このページを指定して使えます。本物のiOS/Androidウィジェットそのものは、PWAからは作れません。</p>
         <p className="hint">記録はこの端末の中だけに残ります。通信は天気の取得だけです。ホーム画面に追加すると、待ち受けのように全画面で開けます。</p>
         {confirmReset ? (
           <button className="btn danger" onClick={() => api.reset()}>本当に消す</button>
