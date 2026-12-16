@@ -751,10 +751,35 @@ select { color: var(--ink); }
   letter-spacing: 0.04em;
   font-size: 14px;
 }
+.widget-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  width: min(100%, calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+}
+.widget-send {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.widget-send-btn {
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 195, 90, 0.72);
+  background: rgba(7, 6, 10, 0.78);
+  color: var(--gold);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+  letter-spacing: 0.06em;
+  font-size: 15px;
+  padding: 10px 16px;
+}
+.widget-send .hint { margin: 0; }
+.widget-send-note { opacity: 0.62; }
 .widget {
   box-sizing: border-box;
-  width: min(100%, calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));
-  max-width: calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right));
+  width: 100%;
+  max-width: 100%;
   aspect-ratio: 340 / 160;
   container-type: inline-size;
   position: relative;

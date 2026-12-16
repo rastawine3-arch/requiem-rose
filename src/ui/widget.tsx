@@ -5,6 +5,7 @@ import { loadState, type AppState } from '../lib/storage'
 import { weatherLine } from '../lib/weather'
 import { PartIcon } from './icons'
 import { useJstClock, useWeatherState } from './hooks'
+import { SendToWidget } from './send-widget'
 
 function backToGame() {
   window.location.assign(import.meta.env.BASE_URL)
@@ -33,6 +34,7 @@ export function WidgetView() {
       <button type="button" className="widget-back" onClick={backToGame}>
         <span>← ゲームに戻る</span>
       </button>
+      <div className="widget-stage">
       <div className="widget" data-testid="widget" onClick={backToGame}>
         <div className="w-copy">
           <div className="brand">
@@ -54,6 +56,8 @@ export function WidgetView() {
           <div className="weather">{weatherLine(weather)}</div>
         </div>
         <img className="w-face" src={character.closeup} alt="" />
+      </div>
+      <SendToWidget oshiId={character.id} cityName={snap.city.name} />
       </div>
     </div>
   )
