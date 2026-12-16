@@ -547,8 +547,8 @@ select { color: var(--ink); }
 .room-figure { position: absolute; right: 0; bottom: 0; width: 46%; height: 90%; opacity: 0.9; }
 .member-card { flex-direction: row; align-items: stretch; }
 .member-shot { width: 96px; border: 0; background: none; padding: 0; flex: none; }
-.member-shot img, .collect-card img { width: 100%; height: 120px; object-fit: cover; object-position: top; border-radius: 10px; }
-.mini-stage { height: 140px; }
+.member-shot img, .collect-card > img { width: 100%; height: 120px; object-fit: cover; object-position: top; border-radius: 10px; }
+.mini-stage { height: 160px; overflow: hidden; position: relative; }
 .mystery { font-family: "Noto Serif JP", serif; font-size: 42px; color: var(--muted); text-align: center; }
 .collect-card.locked { filter: grayscale(0.4); }
 .rarity-SR { box-shadow: inset 0 0 0 1px var(--gold); }
@@ -596,17 +596,30 @@ select { color: var(--ink); }
   overflow: hidden;
 }
 .live-hero .sprite,
-.mini-stage .sprite,
 .room-figure .sprite {
   height: 100%;
   width: 140px;
   margin: 0 auto;
 }
+.mini-stage .sprite {
+  height: 100%;
+  width: 100%;
+  margin: 0 auto;
+}
 .live-hero .sprite img,
-.mini-stage .sprite img,
 .room-figure .sprite img {
   height: 100%;
   width: 100%;
+  animation: none;
+  pointer-events: none;
+}
+.collect-card .mini-stage .sprite img,
+.mini-stage .sprite img {
+  object-fit: contain;
+  object-position: bottom center;
+  height: 100%;
+  width: 100%;
+  border-radius: 0;
   animation: none;
   pointer-events: none;
 }
