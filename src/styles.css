@@ -480,6 +480,7 @@ select { color: var(--ink); }
 .row-btn { width: 100%; text-align: left; color: inherit; flex-direction: column; align-items: flex-start; }
 .list li div { min-width: 0; display: flex; flex-direction: column; gap: 2px; flex: 1; }
 .list li.done { opacity: 0.55; }
+.list li.notice-jump { padding: 0; background: transparent; border: 0; }
 .list li.locked { opacity: 0.72; }
 .empty { justify-content: center; color: var(--muted); }
 .prose { line-height: 1.7; }

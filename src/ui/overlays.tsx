@@ -203,7 +203,7 @@ export function SearchSheet({ onClose, onJump }: { onClose: () => void, onJump: 
   )
 }
 
-export function NoticeSheet({ onClose }: { onClose: () => void }) {
+export function NoticeSheet({ onClose, onJump }: { onClose: () => void, onJump: (tab: 'news') => void }) {
   const api = useGame()
   const clock = useJstClock(15000)
   const derived = derivedAlerts(api.state, toNowInfo(clock))
@@ -214,7 +214,16 @@ export function NoticeSheet({ onClose }: { onClose: () => void }) {
         <h2>通知</h2>
         <ul className="list">
           {derived.map((item) => (
-            <li key={item.id}><b>{item.title}</b><span>{item.body}</span></li>
+            item.id === 'news' ? (
+              <li key={item.id} className="notice-jump">
+                <button type="button" className="row-btn" onClick={() => { onJump('news'); onClose() }}>
+                  <b>{item.title}</b>
+                  <span>{item.body}</span>
+                </button>
+              </li>
+            ) : (
+              <li key={item.id}><b>{item.title}</b><span>{item.body}</span></li>
+            )
           ))}
           {api.state.notices.length === 0 && derived.length === 0 ? <li className="empty">通知はありません。</li> : null}
           {api.state.notices.map((notice) => (
@@ -224,7 +233,7 @@ export function NoticeSheet({ onClose }: { onClose: () => void }) {
             </li>
           ))}
         </ul>
-        <button className="btn" onClick={() => api.markNoticesRead()}>既読にする</button>
+        <button className="btn" onClick={() => { api.markNoticesRead(); onClose() }}>既読にする</button>
         <button className="btn ghost" onClick={onClose}>閉じる</button>
       </div>
     </div>

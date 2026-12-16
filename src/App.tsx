@@ -71,7 +71,7 @@ function Game() {
       </div>
       {overlay === 'settings' ? <SettingsSheet onClose={() => setOverlay(null)} onPick={() => { setOverlay(null); setPickOpen(true) }} /> : null}
       {overlay === 'search' ? <SearchSheet onClose={() => setOverlay(null)} onJump={setTab} /> : null}
-      {overlay === 'notices' ? <NoticeSheet onClose={() => setOverlay(null)} /> : null}
+      {overlay === 'notices' ? <NoticeSheet onClose={() => setOverlay(null)} onJump={setTab} /> : null}
       {overlay === 'gacha' ? <GachaSheet onClose={() => setOverlay(null)} /> : null}
       {overlay === 'live' ? <LiveSheet onClose={() => setOverlay(null)} /> : null}
       {overlay === 'gift' ? <GiftSheet onClose={() => setOverlay(null)} /> : null}

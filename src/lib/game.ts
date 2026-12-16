@@ -468,5 +468,15 @@ export function changeCity(state: AppState, city: City): ActionResult {
 }
 
 export function markNoticesRead(state: AppState): ActionResult {
-  return quiet({ ...state, notices: state.notices.map((notice) => ({ ...notice, read: true })) }, state.oshiId ?? '')
+  const seen = new Set(state.readNews)
+  for (const item of news) seen.add(item.id)
+  return {
+    state: {
+      ...state,
+      readNews: [...seen],
+      notices: state.notices.map((notice) => ({ ...notice, read: true })),
+    },
+    speakerId: state.oshiId ?? '',
+    toast: '既読にしました',
+  }
 }
