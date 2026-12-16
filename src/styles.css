@@ -484,6 +484,22 @@ select { color: var(--ink); }
 .empty { justify-content: center; color: var(--muted); }
 .prose { line-height: 1.7; }
 .map-grid, .card-grid { display: grid; gap: 10px; }
+.maps-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin: 4px 0 12px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 195, 90, 0.72);
+  background: rgba(7, 6, 10, 0.78);
+  color: var(--gold);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  text-align: center;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
 .card-grid { grid-template-columns: 1fr 1fr; }
 .room-card, .collect-card, .member-card {
   text-align: left;

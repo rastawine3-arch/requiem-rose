@@ -265,6 +265,14 @@ export function MapPage() {
     <section className="page" data-testid="page-map">
       <PageHead en="MAP" title="マップ" />
       <p className="hint">部屋を移すと、その日の最初の訪問で経験と好感度が入ります。今は{roomById(api.state.roomId).name}。</p>
+      <a
+        className="maps-link"
+        href={`https://www.google.com/maps/search/?api=1&query=${api.state.city.lat},${api.state.city.lon}`}
+        target="_blank"
+        rel="noopener"
+      >
+        Google マップで開く（{api.state.city.name}）
+      </a>
       <div className="map-grid">
         {rooms.map((room) => {
           const current = api.state.roomId === room.id
