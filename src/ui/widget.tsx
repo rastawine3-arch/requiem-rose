@@ -6,6 +6,10 @@ import { weatherLine } from '../lib/weather'
 import { PartIcon } from './icons'
 import { useJstClock, useWeatherState } from './hooks'
 
+function backToGame() {
+  window.location.assign(import.meta.env.BASE_URL)
+}
+
 export function WidgetView() {
   const [snap, setSnap] = useState<AppState>(() => loadState())
   useEffect(() => {
@@ -26,7 +30,10 @@ export function WidgetView() {
       className="widget-root"
       style={{ ['--accent' as string]: character.accent, ['--accent-soft' as string]: character.accentSoft }}
     >
-      <div className="widget" data-testid="widget">
+      <button type="button" className="widget-back" onClick={backToGame}>
+        <span>← ゲームに戻る</span>
+      </button>
+      <div className="widget" data-testid="widget" onClick={backToGame}>
         <div className="w-copy">
           <div className="brand">
             <span>+ ROOM LOG</span>
