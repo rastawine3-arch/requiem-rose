@@ -23,6 +23,7 @@ export interface DialogueLine {
 }
 
 export interface VoiceProfile {
+  id: string
   pitch: number
   rate: number
   gender: 'female' | 'male'
@@ -280,7 +281,7 @@ export const characters: CharacterDef[] = [
     motto: '薔薇は夜にこそ',
     portrait: asset('portraits/leila.png'),
     closeup: asset('portraits/leila-close.png'),
-    voice: { pitch: 0.72, rate: 0.86, gender: 'female', label: '低く、神秘的' },
+    voice: { id: 'leila', pitch: 0.72, rate: 0.86, gender: 'female', label: '低く、神秘的' },
     voiceSample: 'これは、私の声。低くても、届くでしょう。',
     lines: leila,
   },
@@ -295,7 +296,7 @@ export const characters: CharacterDef[] = [
     motto: '音を外すなよ',
     portrait: asset('portraits/shion.png'),
     closeup: asset('portraits/shion-close.png'),
-    voice: { pitch: 0.88, rate: 0.8, gender: 'male', label: '低め、少しゆっくり' },
+    voice: { id: 'shion', pitch: 0.88, rate: 0.8, gender: 'male', label: '低め、少しゆっくり' },
     voiceSample: 'テストだ。聞こえてるか、お前。',
     lines: shion,
   },
@@ -310,7 +311,7 @@ export const characters: CharacterDef[] = [
     motto: '君に捧ぐ夜を',
     portrait: asset('portraits/luciel.png'),
     closeup: asset('portraits/luciel-close.png'),
-    voice: { pitch: 1.12, rate: 0.9, gender: 'male', label: 'やや高め、優雅' },
+    voice: { id: 'luciel', pitch: 1.12, rate: 0.9, gender: 'male', label: 'やや高め、優雅' },
     voiceSample: '私の声が届いているかな、君。',
     lines: luciel,
   },
@@ -325,7 +326,7 @@ export const characters: CharacterDef[] = [
     motto: '一緒に跳ねよう',
     portrait: asset('portraits/myrrha.png'),
     closeup: asset('portraits/myrrha-close.png'),
-    voice: { pitch: 1.42, rate: 1.16, gender: 'female', label: '高く、速い' },
+    voice: { id: 'myrrha', pitch: 1.42, rate: 1.16, gender: 'female', label: '高く、速い' },
     voiceSample: 'やあやあ、ミルラの声だよ。聞こえる？',
     lines: myrrha,
   },
@@ -340,7 +341,7 @@ export const characters: CharacterDef[] = [
     motto: '夜更かしはほどほどに',
     portrait: asset('portraits/jin.png'),
     closeup: asset('portraits/jin-close.png'),
-    voice: { pitch: 0.64, rate: 0.96, gender: 'male', label: '低く、安定' },
+    voice: { id: 'jin', pitch: 0.64, rate: 0.96, gender: 'male', label: '低く、安定' },
     voiceSample: 'おう。俺の声だ。ちゃんと届いてるか。',
     lines: jin,
   },

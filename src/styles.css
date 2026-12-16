@@ -466,6 +466,8 @@ select { color: var(--ink); }
 .btn:disabled { opacity: 0.45; }
 .text-btn { background: none; color: var(--gold); }
 .text-link { color: var(--gold); }
+.credits { list-style: none; margin: 4px 0 8px; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.credits li { color: var(--gold); font-size: 13px; letter-spacing: 0.03em; }
 .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .list li, .row-btn {
   display: flex;

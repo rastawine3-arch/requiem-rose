@@ -78,7 +78,6 @@ export function GameProvider({ children }: { children: ReactNode }) {
   stateRef.current = state
   const recent = useRef<string[]>([])
   const skipBubble = useRef(false)
-  const speakTick = useRef(0)
   const [bubble, setBubble] = useState<Bubble | null>(null)
   const [speaking, setSpeaking] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
@@ -132,12 +131,11 @@ export function GameProvider({ children }: { children: ReactNode }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.oshiId])
 
-  function markSpeaking(text: string) {
-    const tick = ++speakTick.current
-    setSpeaking(true)
-    window.setTimeout(() => {
-      if (speakTick.current === tick) setSpeaking(false)
-    }, Math.min(12000, 1600 + text.length * 90))
+  function voiced(text: string, character: NonNullable<ReturnType<typeof getCharacter>>, volume: number) {
+    return speak(text, character.voice, volume, {
+      onstart: () => setSpeaking(true),
+      onend: () => setSpeaking(false),
+    })
   }
 
   function apply(result: ActionResult): ActionResult {
@@ -150,8 +148,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       const character = getCharacter(result.speakerId)
       setBubble({ name: character?.name ?? '', text: result.speech })
       if (character && result.state.settings.voiceEnabled) {
-        const status = speak(result.speech, character.voice, result.state.settings.voiceVolume)
-        if (status === 'ok') markSpeaking(result.speech)
+        voiced(result.speech, character, result.state.settings.voiceVolume)
       }
     }
     return result
@@ -174,10 +171,9 @@ export function GameProvider({ children }: { children: ReactNode }) {
         setToast('設定でボイスをオンにしてください')
         return
       }
-      const status = speak(text, character.voice, stateRef.current.settings.voiceVolume)
+      const status = voiced(text, character, stateRef.current.settings.voiceVolume)
       if (status === 'no-ja' || status === 'unsupported') setToast('日本語の音声がないため、文字だけ表示します')
       if (status === 'locked') setToast('一度画面をタップしてから再生してください')
-      if (status === 'ok') markSpeaking(text)
     },
     selectOshi: (id) => apply(selectOshi(stateRef.current, id, now(), recent.current)),
     tap: () => apply(tapCharacter(stateRef.current, now(), recent.current)),

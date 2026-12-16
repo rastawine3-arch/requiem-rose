@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { band, characters, getCharacter } from '../data/characters'
 import { CITIES, GACHA_COST, gifts, getPoolEntry, seasonEvent, songForDate, type City } from '../data/content'
 import { derivedAlerts, loginReward, searchAll } from '../lib/game'
+import voiceData from '../data/voice-manifest.json'
 import { speak } from '../lib/speech'
 import { shiftDate, toNowInfo } from '../lib/time'
 import { searchCities } from '../lib/weather'
@@ -107,14 +108,15 @@ export function SettingsSheet({ onClose, onPick }: { onClose: () => void, onPick
           />
         </label>
         <p className="hint" data-testid="voice-note">
-          {!voices.supported
-            ? 'このブラウザは音声合成に対応していません。セリフは文字だけで表示します。'
-            : !voices.ready
-              ? '日本語の音声を確認しています。'
-              : voices.count === 0
-                ? '日本語の音声が見つかりません。セリフは文字だけで表示します。'
-                : `日本語ボイス ${voices.count}件。ピッチと速さでメンバーを分けています。`}
+          決まったセリフは収録した声で再生します。予定の名前など、その場で変わる文だけブラウザの読み上げです。
+          {voices.supported && voices.ready && voices.count === 0
+            ? ' このブラウザに日本語の読み上げがないため、変わる文は文字だけになります。'
+            : ''}
         </p>
+        <p className="kicker">音声クレジット</p>
+        <ul className="credits">
+          {voiceData.credits.map((credit) => <li key={credit}>{credit}</li>)}
+        </ul>
         {character ? (
           <button className="btn ghost" onClick={() => {
             if (!api.state.settings.voiceEnabled) {
