@@ -16,5 +16,100 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-  </body>
+  </body><!-- ここから貼り付け -->
+<script>
+// ガチャ追加データ（全20種）
+const allNewGachaItems = [
+  { id: "pajama_silk_01", name: "真夜中のシルクパジャマ", type: "衣装", rarity: "R", category: "パジャマ", flavor: "少し大人っぽい光沢のあるナイトウェア。眠れない夜の特等席。", bonusAffection: 15 },
+  { id: "pajama_fluffy_02", name: "もこもこナイトキャップ", type: "ブロマイド", rarity: "SR", category: "パジャマ", flavor: "欠伸を噛み殺しながら見つめるレアな寝起きショット。", bonusAffection: 30 },
+  { id: "xmas_santa_01", name: "薔薇の聖夜サンタドレス", type: "衣装", rarity: "SSR", category: "クリスマス", flavor: "深紅のベルベットに黒レースを添えた、夜祭限定のサンタ衣装。", bonusAffection: 50 },
+  { id: "xmas_knit_02", name: "雪降る夜の赤ニット", type: "衣装", rarity: "R", category: "クリスマス", flavor: "マフラーと合わせたあったか冬コーデ。距離が縮まる一着。", bonusAffection: 15 },
+  { id: "xmas_reindeer_03", name: "いたずらトナカイカチューシャ", type: "ブロマイド", rarity: "SR", category: "クリスマス", flavor: "鈴を鳴らしながらプレゼントを差し出す特別ブロマイド。", bonusAffection: 35 },
+  { id: "ny_furisode_01", name: "宵闇の黒薔薇振袖", type: "衣装", rarity: "SSR", category: "お正月", flavor: "漆黒の生地に金糸と深紅の薔薇を刺繍した、夜祭スタイルの特別振袖。", bonusAffection: 55 },
+  { id: "ny_camellia_02", name: "雪椿の簪と紅羽織", type: "衣装", rarity: "SR", category: "お正月", flavor: "冷たい初詣の空気に映える、鮮やかな椿モチーフの和モダンコーデ。", bonusAffection: 30 },
+  { id: "ny_ema_03", name: "初詣・願いの絵馬", type: "ブロマイド", rarity: "R", category: "お正月", flavor: "「今年も隣にいられますように」と少し照れながら見せるオフショット。", bonusAffection: 15 },
+  { id: "ny_ozoni_04", name: "まったりおせち時間", type: "ブロマイド", rarity: "R", category: "お正月", flavor: "炬燵でお雑煮を頬張る、ステージ上とはギャップ満点のレアな一枚。", bonusAffection: 15 },
+  { id: "goth_thorn_01", name: "棘とベルベットの夜会ドレス", type: "衣装", rarity: "SSR", category: "ゴシックステージ", flavor: "銀の鎖と薔薇の棘をあしらった、ライブのクライマックスを飾る伝説の一着。", bonusAffection: 60 },
+  { id: "goth_furcoat_02", name: "真冬の漆黒ファーコート", type: "衣装", rarity: "SR", category: "ゴシックステージ", flavor: "スポットライトを浴びて揺れるファーが気品を際立たせる冬ライブ仕様。", bonusAffection: 35 },
+  { id: "goth_veil_03", name: "月光レースのベール", type: "ブロマイド", rarity: "SR", category: "ゴシックステージ", flavor: "透け感のある黒レース越しに、妖しく微笑む舞台裏のカット。", bonusAffection: 30 },
+  { id: "goth_mic_04", name: "残響のシルバーマイク", type: "ブロマイド", rarity: "R", category: "ゴシックステージ", flavor: "アンコール前の静寂、マイクを握りしめる真剣な横顔。", bonusAffection: 15 },
+  { id: "val_choco_01", name: "ビターローズのショコラドレス", type: "衣装", rarity: "SSR", category: "バレンタイン", flavor: "ほろ苦いカカオブラウンに深い赤のリボン。甘く危険な香り漂う特別衣装。", bonusAffection: 55 },
+  { id: "val_apron_02", name: "秘密のキッチンエプロン", type: "衣装", rarity: "SR", category: "バレンタイン", flavor: "「味見、してみる？」頬に少しチョコをつけて笑う家庭的な一面。", bonusAffection: 35 },
+  { id: "val_truffle_03", name: "手作りトリュフの箱", type: "ブロマイド", rarity: "R", category: "バレンタイン", flavor: "ラッピングに少し苦戦した跡も愛おしい、照れ隠しの一枚。", bonusAffection: 20 },
+  { id: "cas_cafe_01", name: "雨宿りの喫茶店デート", type: "ブロマイド", rarity: "SR", category: "オフショット", flavor: "湯気の立つホットココア越しに、普段より少し柔らかな表情を見せるカット。", bonusAffection: 30 },
+  { id: "cas_duffle_02", name: "冬空のダッフルコート", type: "衣装", rarity: "R", category: "オフショット", flavor: "白い息を吐きながら待ち合わせ場所で手を振る、等身大の冬私服。", bonusAffection: 15 },
+  { id: "cas_glasses_03", name: "夜更けの読書と黒縁眼鏡", type: "ブロマイド", rarity: "SR", category: "オフショット", flavor: "ステージ衣装では絶対に見られない、知的で無防備な眼鏡姿のレアショット。", bonusAffection: 35 },
+  { id: "cas_scarf_04", name: "お揃いチェックのマフラー", type: "衣装", rarity: "R", category: "オフショット", flavor: "寒い帰り道に半分こできそうな、ぬくもりあふれる冬小物コーデ。", bonusAffection: 20 }
+];
+
+// ゲームオーバー効果音
+function playMarioGameOverSound() {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return;
+  const ctx = new AudioCtx();
+  if (ctx.state === "suspended") ctx.resume();
+  const notes = [
+    { freq: 493.88, start: 0.00, dur: 0.08, gain: 0.10 },
+    { freq: 659.25, start: 0.08, dur: 0.08, gain: 0.10 },
+    { freq: 659.25, start: 0.18, dur: 0.10, gain: 0.10 },
+    { freq: 659.25, start: 0.30, dur: 0.10, gain: 0.10 },
+    { freq: 622.25, start: 0.42, dur: 0.10, gain: 0.10 },
+    { freq: 587.33, start: 0.54, dur: 0.10, gain: 0.10 },
+    { freq: 523.25, start: 0.66, dur: 0.12, gain: 0.10 },
+    { freq: 493.88, start: 0.80, dur: 0.12, gain: 0.10 },
+    { freq: 392.00, start: 1.00, dur: 0.14, gain: 0.11 },
+    { freq: 369.99, start: 1.16, dur: 0.14, gain: 0.11 },
+    { freq: 329.63, start: 1.32, dur: 0.16, gain: 0.11 },
+    { freq: 293.66, start: 1.50, dur: 0.16, gain: 0.11 },
+    { freq: 246.94, start: 1.68, dur: 0.45, gain: 0.12, slideTo: 185.0 }
+  ];
+  const now = ctx.currentTime;
+  notes.forEach((n) => {
+    const osc = ctx.createOscillator();
+    const gainNode = ctx.createGain();
+    osc.type = "square";
+    osc.frequency.setValueAtTime(n.freq, now + n.start);
+    if (n.slideTo) osc.frequency.exponentialRampToValueAtTime(n.slideTo, now + n.start + n.dur);
+    const s = now + n.start, e = s + n.dur;
+    gainNode.gain.setValueAtTime(0.0001, s);
+    gainNode.gain.linearRampToValueAtTime(n.gain, s + 0.012);
+    gainNode.gain.exponentialRampToValueAtTime(0.0001, e);
+    osc.connect(gainNode); gainNode.connect(ctx.destination);
+    osc.start(s); osc.stop(e + 0.02);
+  });
+  setTimeout(() => ctx.close().catch(() => {}), 2400);
+}
+
+// カスタムBGMプレイヤー
+let customBgmAudio = null;
+function setupCustomMusicPlayer() {
+  const fileInput = document.createElement("input");
+  fileInput.type = "file"; fileInput.accept = "audio/*"; fileInput.style.display = "none";
+  document.body.appendChild(fileInput);
+  const btn = document.createElement("button");
+  btn.id = "custom-bgm-btn"; btn.textContent = "♪ BGM選択";
+  Object.assign(btn.style, {
+    position: "fixed", right: "14px", bottom: "18px", zIndex: "9999", padding: "10px 14px",
+    borderRadius: "999px", border: "1px solid rgba(255,255,255,0.4)",
+    background: "rgba(30, 10, 25, 0.85)", color: "#fff", fontSize: "13px", cursor: "pointer", backdropFilter: "blur(6px)"
+  });
+  document.body.appendChild(btn);
+  btn.addEventListener("click", () => {
+    if (customBgmAudio && !customBgmAudio.paused) { customBgmAudio.pause(); btn.textContent = "♪ BGM再生"; }
+    else if (customBgmAudio) { customBgmAudio.play().catch(() => {}); btn.textContent = "■ BGM停止"; }
+    else { fileInput.click(); }
+  });
+  btn.addEventListener("dblclick", () => fileInput.click());
+  fileInput.addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    if (customBgmAudio) { customBgmAudio.pause(); URL.revokeObjectURL(customBgmAudio.src); }
+    customBgmAudio = new Audio(URL.createObjectURL(file));
+    customBgmAudio.loop = true; customBgmAudio.volume = 0.7;
+    customBgmAudio.play().then(() => { btn.textContent = "■ BGM停止"; }).catch(() => alert("画面をタップして再生してな！"));
+  });
+}
+window.addEventListener("DOMContentLoaded", setupCustomMusicPlayer);
+</script>
+<!-- ここまで -->
 </html>
