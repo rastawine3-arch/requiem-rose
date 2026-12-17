@@ -144,6 +144,7 @@ export function HomeScreen({ onTab, onOverlay }: { onTab: (tab: TabId) => void, 
           <div className="currencies">
             <button onClick={() => onOverlay('event')} aria-label="ジェムについて"><IconGem size={14} />{state.gems} +</button>
             <button onClick={() => onOverlay('event')} aria-label="チケットについて"><IconTicket size={14} /> TICKETS {state.tickets} +</button>
+            <button data-testid="open-cards" onClick={() => onTab('cards')}>カード</button>
           </div>
         </div>
         <div className="exp"><i style={{ width: `${ratio}%` }} /></div>

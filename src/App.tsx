@@ -16,6 +16,7 @@ import {
   SearchSheet,
   SettingsSheet,
 } from './ui/overlays'
+import { CardsPage } from './ui/cards'
 import { DiaryPage, MapPage, NewsPage, SchedulePage, WalletPage } from './ui/pages'
 import { WidgetView } from './ui/widget'
 
@@ -65,11 +66,12 @@ function Game() {
             {tab === 'diary' ? <DiaryPage /> : null}
             {tab === 'codex' ? <CodexPage onPick={() => setPickOpen(true)} /> : null}
             {tab === 'map' ? <MapPage /> : null}
+            {tab === 'cards' ? <CardsPage onBack={() => setTab('home')} /> : null}
           </div>
         )}
         <BottomNav tab={tab} onTab={(next) => { setTab(next); setOverlay(null) }} />
       </div>
-      {overlay === 'settings' ? <SettingsSheet onClose={() => setOverlay(null)} onPick={() => { setOverlay(null); setPickOpen(true) }} /> : null}
+      {overlay === 'settings' ? <SettingsSheet onClose={() => setOverlay(null)} onPick={() => { setOverlay(null); setPickOpen(true) }} onCards={() => { setOverlay(null); setTab('cards') }} /> : null}
       {overlay === 'search' ? <SearchSheet onClose={() => setOverlay(null)} onJump={setTab} /> : null}
       {overlay === 'notices' ? <NoticeSheet onClose={() => setOverlay(null)} onJump={setTab} /> : null}
       {overlay === 'gacha' ? <GachaSheet onClose={() => setOverlay(null)} /> : null}

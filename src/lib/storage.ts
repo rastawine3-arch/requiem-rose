@@ -1,3 +1,4 @@
+import { getMemberCard } from '../data/cards'
 import { characters, getCharacter } from '../data/characters'
 import { CITIES, type City } from '../data/content'
 import { jstNow, toNowInfo, type NowInfo } from './time'
@@ -75,6 +76,12 @@ export interface AppState {
   city: City
   roomId: string
   settings: Settings
+  /** Card id → owned copies. Missing on older saves; hydrate fills {}. */
+  cards: Record<string, number>
+  /** Seal wax spent on the member-card gacha. */
+  cardCoins: number
+  /** Epoch ms of the last free card pull. 0 means never used. */
+  lastFreeCardAt: number
 }
 
 export const STORAGE_KEY = 'requiem-rose-v1'
@@ -129,6 +136,9 @@ export function createInitialState(now: NowInfo = toNowInfo(jstNow())): AppState
     city: CITIES[0],
     roomId: 'cathedral',
     settings: { voiceEnabled: true, voiceVolume: 0.9, reduceMotion: false },
+    cards: {},
+    cardCoins: 30,
+    lastFreeCardAt: 0,
   }
 }
 
@@ -175,6 +185,17 @@ function hydrateMember(raw: unknown, today: string): MemberState {
   }
 }
 
+function asCards(value: unknown): Record<string, number> {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return {}
+  const cards: Record<string, number> = {}
+  for (const [id, count] of Object.entries(value as Record<string, unknown>)) {
+    if (!getMemberCard(id) || typeof count !== 'number' || !Number.isFinite(count)) continue
+    const owned = Math.floor(count)
+    if (owned > 0) cards[id] = Math.min(99, owned)
+  }
+  return cards
+}
+
 function asCity(value: unknown): City {
   if (!value || typeof value !== 'object') return CITIES[0]
   const city = value as Partial<City>
@@ -215,6 +236,11 @@ export function hydrate(raw: unknown): AppState {
       voiceVolume: clamp(num(settingsRaw.voiceVolume, 0.9), 0, 1),
       reduceMotion: Boolean(settingsRaw.reduceMotion),
     },
+    cards: asCards(saved.cards),
+    cardCoins: typeof saved.cardCoins === 'number'
+      ? clamp(Math.round(saved.cardCoins), 0, 9999)
+      : 20,
+    lastFreeCardAt: typeof saved.lastFreeCardAt === 'number' && saved.lastFreeCardAt > 0 ? saved.lastFreeCardAt : 0,
   }
 }
 

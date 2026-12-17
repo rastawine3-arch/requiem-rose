@@ -1,3 +1,9 @@
+import {
+  CARD_PULL_COST,
+  freePullReady,
+  grantCard,
+  rollMemberCard,
+} from '../data/cards'
 import { getCharacter, type CharacterDef, type DialogueLine, type Tier } from '../data/characters'
 import {
   GACHA_COST,
@@ -45,6 +51,7 @@ export interface ActionResult {
   toast?: string
   level?: number
   gacha?: { id: string, duplicate: boolean, kind: 'outfit' | 'bromide' }
+  card?: { id: string, duplicate: boolean }
 }
 
 export interface SearchHit {
@@ -201,8 +208,12 @@ function finish(
   if (affDelta > 0) bits.push(`♥ +${affDelta}`)
   else if (affAdd > 0 && gained.member.affection >= 100) bits.push('♥ MAX')
   if (gained.levels > 0) bits.push(`Lv.${gained.member.level}`)
+  const coins = expAdd > 0 ? Math.max(1, Math.ceil(expAdd / 4)) : 0
+  const next = coins > 0
+    ? { ...state, cardCoins: Math.min(9999, (state.cardCoins ?? 0) + coins) }
+    : state
   return {
-    state,
+    state: next,
     speakerId: character.id,
     speech: spoken.text || undefined,
     lineId: spoken.id,
@@ -257,20 +268,47 @@ export function claimLogin(state: AppState, now: NowInfo, recent: string[]): Act
   const reward = loginReward(streak)
   const member = todayMember(state, who.id, now.key)
   const gained = gain(member, reward.exp, reward.affection)
+  const drawn = rollMemberCard(state.oshiId)
+  const daily = grantCard(state.cards ?? {}, drawn.id)
   let next: AppState = {
     ...patch(state, who.id, gained.member),
     gems: Math.min(9999, state.gems + reward.gems),
     tickets: Math.min(99, state.tickets + reward.tickets),
     loginStreak: streak,
     lastLoginDate: now.key,
+    cards: daily.cards,
   }
   next = noteProgress(next, who.character, gained)
-  next = pushNotice(next, 'ログインボーナス', `${streak}日目。ジェム +${reward.gems}${reward.tickets ? `、チケット +${reward.tickets}` : ''}。`)
+  next = pushNotice(next, 'ログインボーナス', `${streak}日目。ジェム +${reward.gems}${reward.tickets ? `、チケット +${reward.tickets}` : ''}、カード 1枚。`)
   const spoken = speakOf(who.character, now, gained.member, recent, gained, ['login'], {})
   const result = finish(next, who.character, gained, spoken, reward.exp, reward.affection)
-  const bonus = `ジェム +${reward.gems}${reward.tickets ? `  チケット +${reward.tickets}` : ''}`
+  const bonus = `ジェム +${reward.gems}${reward.tickets ? `  チケット +${reward.tickets}` : ''}  カード +1`
   result.toast = result.toast ? `${bonus}  ${result.toast}` : bonus
+  result.card = { id: drawn.id, duplicate: daily.duplicate }
   return result
+}
+
+export function pullMemberCard(state: AppState, nowMs: number, mode: 'coin' | 'free'): ActionResult {
+  const who = requireOshi(state)
+  if (!who) return quiet(state)
+  if (mode === 'coin' && state.cardCoins < CARD_PULL_COST) return { ...quiet(state, who.id), toast: '封蝋が足りません' }
+  if (mode === 'free' && !freePullReady(state.lastFreeCardAt, nowMs)) {
+    return { ...quiet(state, who.id), toast: '無料の召喚は、まだ時間です' }
+  }
+  const drawn = rollMemberCard(state.oshiId)
+  const granted = grantCard(state.cards ?? {}, drawn.id)
+  const next: AppState = {
+    ...state,
+    cards: granted.cards,
+    cardCoins: mode === 'coin' ? state.cardCoins - CARD_PULL_COST : state.cardCoins,
+    lastFreeCardAt: mode === 'free' ? nowMs : state.lastFreeCardAt,
+  }
+  return {
+    state: next,
+    speakerId: who.id,
+    toast: granted.duplicate ? `${drawn.name}は重複した` : `${drawn.name}を手に入れた`,
+    card: { id: drawn.id, duplicate: granted.duplicate },
+  }
 }
 
 export function addExpense(

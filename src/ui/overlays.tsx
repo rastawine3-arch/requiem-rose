@@ -66,6 +66,7 @@ export function LoginModal({ onLater }: { onLater: () => void }) {
           <li>ジェム +{reward.gems}</li>
           <li>EXP +{reward.exp}</li>
           <li>好感度 +{reward.affection}</li>
+          <li>カード +1</li>
           {reward.tickets ? <li>チケット +{reward.tickets}</li> : <li>チケットは3日ごとに1枚</li>}
         </ul>
         <div className="split-actions">
@@ -77,7 +78,7 @@ export function LoginModal({ onLater }: { onLater: () => void }) {
   )
 }
 
-export function SettingsSheet({ onClose, onPick }: { onClose: () => void, onPick: () => void }) {
+export function SettingsSheet({ onClose, onPick, onCards }: { onClose: () => void, onPick: () => void, onCards: () => void }) {
   const api = useGame()
   const voices = useJaVoices()
   const [query, setQuery] = useState('')
@@ -165,6 +166,7 @@ export function SettingsSheet({ onClose, onPick }: { onClose: () => void, onPick
         </div>
         <h3>部屋</h3>
         <button className="btn" onClick={onPick}>推しを変更</button>
+        <button className="btn ghost" data-testid="open-cards-settings" onClick={onCards}>カードコレクション</button>
         <SendToWidget oshiId={api.state.oshiId} cityName={api.state.city.name} />
         <a className="text-link" href={`${import.meta.env.BASE_URL}widget`}>ウィジェット画面を開く</a>
         <p className="hint">横長の ROOM LOG は {import.meta.env.BASE_URL}widget です。待ち受けウィジェット用のアプリから、このページを指定して使えます。本物のiOS/Androidウィジェットそのものは、PWAからは作れません。</p>

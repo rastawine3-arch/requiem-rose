@@ -1,4 +1,4 @@
-export type TabId = 'home' | 'wallet' | 'news' | 'schedule' | 'diary' | 'codex' | 'map'
+export type TabId = 'home' | 'wallet' | 'news' | 'schedule' | 'diary' | 'codex' | 'map' | 'cards'
 export type OverlayId = 'settings' | 'search' | 'notices' | 'gacha' | 'live' | 'gift' | 'event'
 
 export const NAV: { id: TabId, ja: string, en: string }[] = [

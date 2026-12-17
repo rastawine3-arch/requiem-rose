@@ -14,6 +14,7 @@ import {
   moveRoom,
   patchSettings,
   playLive,
+  pullMemberCard,
   readNews,
   removeDiary,
   removeEvent,
@@ -57,6 +58,7 @@ interface GameApi {
   playLive: (song: string) => void
   give: (giftId: string) => void
   roll: (pay: 'gems' | 'ticket') => ActionResult
+  pullCard: (mode: 'coin' | 'free') => ActionResult
   equip: (memberId: string, outfitId: string) => void
   updateSettings: (patch: Partial<Settings>) => void
   setCity: (city: City) => void
@@ -190,6 +192,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
     playLive: (song) => apply(playLive(stateRef.current, now(), recent.current, song)),
     give: (giftId) => apply(giveGift(stateRef.current, now(), recent.current, giftId)),
     roll: (pay) => apply(rollGacha(stateRef.current, now(), recent.current, pay)),
+    pullCard: (mode) => apply(pullMemberCard(stateRef.current, Date.now(), mode)),
     equip: (memberId, outfitId) => apply(equipOutfit(stateRef.current, memberId, outfitId)),
     updateSettings: (patch) => apply(patchSettings(stateRef.current, patch)),
     setCity: (city) => apply(changeCity(stateRef.current, city)),
