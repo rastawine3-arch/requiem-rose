@@ -887,3 +887,243 @@ select { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   .sprite img, .candle::after, .gacha-stage.spin { animation: none; }
 }
+
+.reveal {
+  position: fixed;
+  z-index: 8;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: min(430px, 100%);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px 16px 32px;
+  border: 0;
+  background: rgba(5, 3, 8, 0.78);
+  color: var(--cream);
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.reveal-flash,
+.reveal-glow,
+.reveal-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.reveal-flash {
+  opacity: 0;
+  background: radial-gradient(circle at 50% 42%, var(--flash, transparent) 0%, transparent 62%);
+  animation: reveal-flash 0.7s ease-out both;
+}
+.reveal-glow {
+  background: radial-gradient(circle at 50% 46%, var(--glow, transparent), transparent 58%);
+  opacity: 0;
+  animation: reveal-glow 1.5s ease-in-out both;
+}
+.reveal-burst {
+  opacity: 0;
+  animation: reveal-burst 1.15s ease-out both;
+}
+.reveal-burst::before,
+.reveal-burst::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 280px;
+  height: 280px;
+  margin: -140px 0 0 -140px;
+  border-radius: 50%;
+}
+.reveal-burst::before {
+  background: repeating-conic-gradient(from 0deg, transparent 0 14deg, var(--ray, transparent) 14deg 16deg);
+  -webkit-mask: radial-gradient(circle, transparent 18%, #000 36%, transparent 72%);
+  mask: radial-gradient(circle, transparent 18%, #000 36%, transparent 72%);
+}
+.reveal-burst::after {
+  background: radial-gradient(circle, rgba(255, 244, 220, 0.9) 0 2px, transparent 3px);
+  transform: scale(0.2);
+}
+.reveal-ssr {
+  --flash: rgba(230, 195, 90, 0.92);
+  --glow: rgba(120, 12, 28, 0.82);
+  --ray: rgba(230, 195, 90, 0.55);
+  --spark: #e6c35a;
+  --petal: #9b1c32;
+}
+.reveal-sr {
+  --flash: rgba(226, 228, 238, 0.78);
+  --glow: rgba(124, 92, 191, 0.72);
+  --ray: rgba(213, 216, 230, 0.5);
+  --spark: #d5d8e6;
+  --petal: #c084fc;
+}
+.reveal-ssr .reveal-flash { animation-duration: 0.85s; }
+.reveal-ssr .reveal-glow { animation-duration: 2.4s; }
+.reveal-sr .reveal-glow { animation-duration: 1.3s; }
+.reveal-sr .reveal-burst { animation-duration: 0.9s; }
+.reveal-stage {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 196px;
+  height: 262px;
+  perspective: 900px;
+}
+.reveal-flip {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  animation: reveal-flip 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  will-change: transform;
+}
+.reveal-ssr .reveal-flip { animation-duration: 1.35s; }
+.reveal-face,
+.reveal-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.reveal-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 16px;
+}
+.reveal-back {
+  transform: rotateY(180deg);
+  background:
+    radial-gradient(circle at 50% 46%, rgba(226, 59, 78, 0.9), transparent 16%),
+    radial-gradient(circle at 50% 46%, transparent 18%, rgba(230, 195, 90, 0.85) 19.5%, transparent 22%),
+    linear-gradient(165deg, #3a1020 0%, #12060c 58%, #07060a 100%);
+  border: 1px solid rgba(230, 195, 90, 0.75);
+  box-shadow: inset 0 0 0 6px rgba(7, 6, 10, 0.45);
+}
+.spark {
+  position: absolute;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  animation: reveal-spark 1.25s ease-out both;
+  will-change: transform, opacity;
+}
+.spark-petal {
+  width: 9px;
+  height: 14px;
+  border-radius: 70% 30% 70% 30%;
+  background: var(--petal);
+}
+.spark-star {
+  width: 7px;
+  height: 7px;
+  background: var(--spark);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+.reveal-rarity,
+.reveal-name {
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  animation: reveal-name 0.55s ease 0.42s both;
+}
+.reveal-rarity {
+  letter-spacing: 0.42em;
+  font-size: 13px;
+  color: var(--spark, var(--gold));
+}
+.reveal-name {
+  font-size: 42px;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 18px rgba(230, 195, 90, 0.35);
+}
+.reveal.is-held .reveal-flash,
+.reveal.is-held .reveal-glow,
+.reveal.is-held .reveal-burst,
+.reveal.is-held .spark,
+.reveal.is-held .reveal-flip,
+.reveal.is-held .reveal-rarity,
+.reveal.is-held .reveal-name {
+  animation-play-state: paused;
+}
+.reveal.is-held .reveal-flip { animation-delay: -0.28s; }
+.reveal.is-held .reveal-flash { animation-delay: -0.28s; }
+.reveal.is-held .reveal-glow { animation-delay: -0.7s; }
+.reveal.is-held .reveal-burst { animation-delay: -0.45s; }
+.reveal.is-held .reveal-rarity,
+.reveal.is-held .reveal-name { animation-delay: -1.2s; }
+
+@keyframes reveal-flash {
+  0% { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+@keyframes reveal-glow {
+  0% { opacity: 0; }
+  25% { opacity: 1; }
+  100% { opacity: 0.72; }
+}
+@keyframes reveal-burst {
+  0% { opacity: 0; transform: scale(0.4); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.15); }
+}
+@keyframes reveal-flip {
+  0% { transform: translate3d(0, 18px, 0) rotateY(180deg) scale(0.62); }
+  62% { transform: translate3d(0, 0, 0) rotateY(0deg) scale(1.06); }
+  100% { transform: translate3d(0, 0, 0) rotateY(0deg) scale(1); }
+}
+@keyframes reveal-spark {
+  0% { opacity: 0; transform: translate3d(0, 8px, 0) rotate(0deg) scale(0.4); }
+  18% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(var(--dx), var(--dy), 0) rotate(200deg) scale(1); }
+}
+@keyframes reveal-name {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes reveal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.reduce .reveal-flash,
+.reduce .reveal-glow,
+.reduce .reveal-burst,
+.reduce .spark,
+.reduce .reveal-flip,
+.reduce .reveal-rarity,
+.reduce .reveal-name,
+.reduce .reveal-burst::after {
+  animation: none;
+}
+.reduce .reveal {
+  animation: reveal-fade 0.35s ease both;
+}
+.reduce .reveal-back { display: none; }
+.reduce .reveal-rarity,
+.reduce .reveal-name,
+.reduce .reveal-glow { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal-flash,
+  .reveal-glow,
+  .reveal-burst,
+  .spark,
+  .reveal-flip,
+  .reveal-rarity,
+  .reveal-name,
+  .reveal-burst::after { animation: none; }
+  .reveal { animation: reveal-fade 0.35s ease both; }
+  .reveal-back { display: none; }
+  .reveal-rarity,
+  .reveal-name,
+  .reveal-glow { opacity: 1; }
+}
