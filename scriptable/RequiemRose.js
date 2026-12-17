@@ -1,4 +1,4 @@
-// Requiem Rose — ROOM LOG widget for Scriptable  v5
+// Requiem Rose — ROOM LOG widget for Scriptable  v6
 // ウィジェットをタップ → そのままゲームが開く。
 // 「🌹 推しの名前」の所をタップ（中サイズ）か、Scriptable でこのスクリプトを実行 → 推し・街を選ぶメニュー。
 // Parameter（任意）に「ミルラ,東京」と書くと、そのウィジェットだけ固定にできる。
@@ -61,14 +61,37 @@ const fm = FileManager.local()
 const dir = fm.joinPath(fm.cacheDirectory(), "requiem-rose")
 if (!fm.fileExists(dir)) fm.createDirectory(dir)
 
+// 顔画像：ネット → だめなら再挑戦 → 保存しておいたコピー の順。
+// アプリで実行した時に5人分を「書類」フォルダに保存しておくから、ウィジェットはそれも使える。
+const docs = FileManager.local()
+const imgDir = docs.joinPath(docs.documentsDirectory(), "requiem-rose-portraits")
+if (!docs.fileExists(imgDir)) docs.createDirectory(imgDir)
+let imageError = ""
+async function fetchImage(id) {
+  const r = new Request(`${BASE}${id}-close.png?v=6`)
+  r.timeoutInterval = 10
+  return await r.loadImage()
+}
 async function getImage(id) {
-  const path = fm.joinPath(dir, `${id}-close.png`)
-  try {
-    const img = await new Request(`${BASE}${id}-close.png`).loadImage()
-    fm.writeImage(path, img)
-    return img
-  } catch (e) {
-    return fm.fileExists(path) ? fm.readImage(path) : null
+  const keep = docs.joinPath(imgDir, `${id}-close.png`)
+  const cache = fm.joinPath(dir, `${id}-close.png`)
+  for (let tryNo = 0; tryNo < 2; tryNo++) {
+    try {
+      const img = await fetchImage(id)
+      try { docs.writeImage(keep, img) } catch (e) {}
+      try { fm.writeImage(cache, img) } catch (e) {}
+      return img
+    } catch (e) {
+      imageError = String(e).slice(0, 60)
+    }
+  }
+  if (docs.fileExists(keep)) return docs.readImage(keep)
+  if (fm.fileExists(cache)) return fm.readImage(cache)
+  return null
+}
+async function preloadAll() {
+  for (const id of Object.values(MEMBERS)) {
+    try { docs.writeImage(docs.joinPath(imgDir, `${id}-close.png`), await fetchImage(id)) } catch (e) {}
   }
 }
 
@@ -164,6 +187,7 @@ if (config.runsFromHomeScreen && !q.menu) {
 }
 
 if (!config.runsInWidget && !config.runsInAccessoryWidget) {
+  await preloadAll()
   const changed = await menu()
   if (!changed) { Script.complete(); return }
 }
@@ -177,7 +201,9 @@ const wShort = weather ? `${cityName} ${weather.label} ${weather.temp}°` : city
 // ---- ウィジェットを作る ----
 const w = new ListWidget()
 const nextMidnight = new Date(); nextMidnight.setHours(24, 0, 5, 0)
-w.refreshAfterDate = new Date(Math.min(Date.now() + 15 * 60 * 1000, nextMidnight.getTime()))
+// 顔が取れへんかった時は早めに（1分後）描き直しを頼む
+const waitMs = (!isLock && !face) ? 60 * 1000 : 15 * 60 * 1000
+w.refreshAfterDate = new Date(Math.min(Date.now() + waitMs, nextMidnight.getTime()))
 // ウィジェットのどこをタップしてもゲームが開く（「When Interacting」の設定より優先される）
 const GAME_URL = "https://rastawine3-arch.github.io/requiem-rose/"
 const MENU_URL = "scriptable:///run/" + encodeURIComponent(Script.name()) + "?menu=1"
@@ -284,6 +310,28 @@ if (family === "accessoryInline") {
       img.cornerRadius = 12
       img.borderColor = GOLD
       img.borderWidth = 1
+    } else {
+      // 顔が読めへん時は空白にせず、目印の枠と理由を出す
+      const ph = main.addStack()
+      ph.size = new Size(112, 134)
+      ph.layoutVertically()
+      ph.centerAlignContent()
+      ph.cornerRadius = 12
+      ph.borderColor = GOLD
+      ph.borderWidth = 1
+      ph.backgroundColor = new Color("#1a0a10")
+      ph.addSpacer()
+      const r1 = ph.addText("🌹")
+      r1.font = Font.systemFont(28); r1.centerAlignText()
+      const r2 = ph.addText(oshiName)
+      r2.font = Font.boldSystemFont(13); r2.textColor = CREAM; r2.centerAlignText()
+      const r3 = ph.addText("画像よみこみ中")
+      r3.font = Font.systemFont(10); r3.textColor = MUTED; r3.centerAlignText()
+      if (imageError) {
+        const r4 = ph.addText(imageError)
+        r4.font = Font.systemFont(7); r4.textColor = MUTED; r4.lineLimit = 3; r4.minimumScaleFactor = 0.6
+      }
+      ph.addSpacer()
     }
   }
 }
